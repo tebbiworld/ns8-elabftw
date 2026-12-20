@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.2 — 2026-12-20
+
+### Security
+
+- **elabimg PHP 8.4.27 → 8.4.29** (eLabFTW app stays at 6.0.9). The derived
+  image upgrades the Alpine `php84` packages to the pinned version; Alpine's
+  `php84` on the 6.0.9 base now carries `8.4.29` (17 Dec 2026 security release,
+  15 CVEs / 5 critical), which also includes `8.4.28`'s fix for CVE-2026-129289
+  (PHP-FPM request smuggling, CVSS 9.2 — relevant here as the image runs
+  nginx + php-fpm). Verified at build time (CLI and `php-fpm84` both report
+  8.4.29). Data, database and settings are unchanged.
+
 ## 1.3.1 — 2026-11-20
 
 ### Security
