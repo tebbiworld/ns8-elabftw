@@ -19,9 +19,12 @@ mysql_image="docker.io/library/mysql:8.4.13"
 # The official elabimg is rebuilt with eLabFTW releases only, so it can keep a
 # PHP with known CVEs for weeks after a patch is out (6.0.1 shipped PHP 8.4.25,
 # affected by CVE-2026-109618/109619). The module runs an image derived from it
-# with the PHP packages of its Alpine release upgraded to the pinned version;
-# this is a no-op when upstream already ships that version (6.0.9 does: 8.4.27).
-php_version="8.4.27"
+# with the PHP packages of its Alpine release upgraded to the pinned version.
+# Alpine's php84 on the 6.0.9 base now carries 8.4.29 (17 Dec 2026 security
+# release; also closes CVE-2026-129289 php-fpm request smuggling from 8.4.28),
+# so the apk upgrade raises 6.0.9's bundled 8.4.27 to it (verified at build time
+# by the assert below). No eLabFTW app-version change.
+php_version="8.4.29"
 elabimg_image="${repobase,,}/elabimg:${elabimg_upstream##*:}-php${php_version}"
 
 # Runtime images built here and still to be published (CI output below)
